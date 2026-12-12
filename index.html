@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryan Vélez · Portafolio</title>
+<meta name="description" content="Portafolio de Bryan Samuel Vélez Velásquez: desarrollo web, diseño gráfico, edición de imágenes y marketing digital. Actualmente en OneOk AG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0d18);
+  --soft:light-dark(#f2f4fb,#131729);
+  --ink:light-dark(#0f1222,#eef0fa);
+  --muted:light-dark(#545a70,#a3a9c2);
+  --line:light-dark(#e2e5f0,#262b44);
+  --cobalt:#1f3cff;
+  --cobalt-deep:#1229c4;
+  --coral:#ff5a36;
+  --head:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-stretch:112%;line-height:1.05;font-weight:800}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:14px}
+.lede{color:var(--muted);font-size:17px;max-width:60ch;margin-bottom:clamp(32px,5vw,56px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:64px;padding-inline:max(5vw,16px);max-width:none}
+.brand{font-family:var(--head);font-weight:900;font-stretch:120%;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--cobalt)}
+nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none}
+nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(calc(100svh - 64px),860px)}
+.hero .copy{padding:clamp(48px,7vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(38px,7.4vw,104px);font-stretch:118%;letter-spacing:-.02em}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34ch}
+.now{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:15px}
+.now b{font-weight:700}
+.now i{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 25%,transparent)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--cobalt);color:#fff}
+.btn.line{border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.stage{position:relative;background:linear-gradient(160deg,var(--cobalt),var(--cobalt-deep));overflow:hidden;min-height:520px}
+.stage::after{content:"";position:absolute;inset:auto -10% -30% -10%;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent)}
+.frame{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(5,10,60,.55),0 0 0 1px rgba(255,255,255,.2)}
+.frame .bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#eef0f7}
+.frame .bar i{width:8px;height:8px;border-radius:50%;background:#c9cde0}
+.frame .bar i:first-child{background:var(--coral)}
+.frame .bar span{margin-left:8px;font-size:11px;color:#6a7090;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.f1{width:64%;top:9%;right:-6%;transform:rotate(3deg)}
+.f2{width:62%;top:33%;left:8%;transform:rotate(-4deg);z-index:2}
+.f3{width:56%;bottom:7%;right:6%;transform:rotate(2deg);z-index:3}
+
+/* disciplines */
+.skills{background:var(--soft)}
+.disc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.disc div{border-top:3px solid var(--ink);padding-top:20px}
+.disc div:first-child{border-color:var(--cobalt)}
+.disc svg{width:30px;height:30px;color:var(--cobalt);margin-bottom:16px}
+.disc h3{font-size:24px;margin-bottom:8px}
+.disc p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(36px,5vw,56px)}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:500}
+
+/* work */
+.work{display:grid;gap:clamp(56px,8vw,104px)}
+.case{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.case:nth-child(even) .shot{order:2}
+.shot{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--soft);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(15,18,60,.35);transition:transform .25s}
+.shot:hover{transform:translateY(-4px)}
+.shot .bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.shot .bar span{margin-left:10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;height:auto}
+.case h3{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.case .kind{font-weight:600;color:var(--cobalt);margin-bottom:10px;font-size:15px}
+.case p{color:var(--muted);font-size:17px;max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.tags span{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--cobalt) 10%,transparent);color:light-dark(var(--cobalt-deep),#9fb0ff)}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
+.go:hover{color:var(--coral)}
+
+/* experience */
+.cv{background:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:3px solid var(--cobalt)}
+.when{font-weight:600;font-size:15px;color:var(--muted)}
+.job.cur .when{color:var(--cobalt)}
+.job h3{font-size:22px;font-stretch:105%}
+.job .at{font-weight:600;margin:4px 0 8px}
+.job ul{padding-left:18px;color:var(--muted);font-size:15.5px}
+.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--coral);color:#fff;font:600 12px/1.6 "Inter",sans-serif;vertical-align:middle}
+.edu{padding:20px 0;border-top:1px solid var(--line)}
+.edu:first-of-type{border-top:3px solid var(--ink)}
+.edu h3{font-size:19px;font-stretch:105%;margin-bottom:4px}
+.edu p{color:var(--muted);font-size:15.5px}
+h2.sm{font-size:clamp(26px,3vw,34px);margin-bottom:22px}
+
+/* repos */
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px}
+.repo{display:flex;flex-direction:column;gap:4px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.repo b{font-family:var(--head);font-stretch:108%;font-size:19px;display:flex;justify-content:space-between;gap:10px}
+.repo b::after{content:"↗";color:var(--muted);font-weight:500}
+.repo:hover b{color:var(--cobalt)}
+.repo span{color:var(--muted);font-size:15px}
+.repo em{font-style:normal;font-size:13px;font-weight:600;color:var(--cobalt)}
+.empty{color:var(--muted)}
+
+/* contact */
+.contact{background:var(--cobalt);color:#fff}
+.contact h2{font-size:clamp(36px,6.4vw,80px);max-width:14ch;margin-bottom:28px}
+.contact .mail{display:inline-block;font-family:var(--head);font-size:clamp(22px,3.4vw,40px);font-weight:800;text-decoration:none;border-bottom:3px solid var(--coral);overflow-wrap:anywhere}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;color:#d5dcff}
+.contact .row a{color:#fff;font-weight:600}
+footer{background:var(--cobalt-deep);color:#c9d1ff;padding:20px max(5vw,16px);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .stage{min-height:min(92vw,520px)}
+  .disc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case,.cols{grid-template-columns:minmax(0,1fr)}
+  .case:nth-child(even) .shot{order:0}
+}
+@media(max-width:600px){
+  nav ul{display:none}
+  .disc{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hero h1{font-stretch:100%}
+  .chips span{font-size:13px}
+  .f1{width:78%}.f2{width:76%;left:4%}.f3{width:70%;right:4%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="in">
+    <a class="brand" href="#inicio"><i></i>Bryan Vélez</a>
+    <ul>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="copy">
+    <h1>Bryan Samuel Vélez Velásquez</h1>
+    <p>Desarrollo sitios web, diseño piezas visuales, edito imágenes y apoyo el marketing digital de marcas.</p>
+    <span class="now"><i></i>Desde julio 2026 en <b>OneOk AG</b></span>
+    <div class="ctas">
+      <a class="btn solid" href="#trabajos">Ver trabajos</a>
+      <a class="btn line" href="#contacto">Contactar</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="frame f1"><div class="bar"><i></i><i></i><i></i><span>verein-schweiz.vercel.app</span></div><img src="img/verein-schweiz.jpg" alt=""></div>
+    <div class="frame f2"><div class="bar"><i></i><i></i><i></i><span>vereinsland.vercel.app</span></div><img src="img/vereinsland.jpg" alt=""></div>
+    <div class="frame f3"><div class="bar"><i></i><i></i><i></i><span>mecanautos.vercel.app</span></div><img src="img/mecanautos.jpg" alt=""></div>
+  </div>
+</header>
+
+<section class="band" id="trabajos">
+  <div class="in">
+    <h2>Trabajos</h2>
+    <p class="lede">Sitios publicados en los que he trabajado en desarrollo, diseño y marketing.</p>
+    <div class="work" id="work"></div>
+  </div>
+</section>
+
+<section class="band skills" id="servicios">
+  <div class="in">
+    <h2>Lo que hago</h2>
+    <p class="lede">Tecnólogo en Desarrollo de Software, con experiencia previa en soporte técnico, redes y atención al cliente.</p>
+    <div class="disc" id="disc"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="band cv" id="experiencia">
+  <div class="in cols">
+    <div>
+      <h2 class="sm">Experiencia</h2>
+      <div id="jobs"></div>
+    </div>
+    <div>
+      <h2 class="sm">Educación</h2>
+      <div id="edu"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="codigo">
+  <div class="in">
+    <h2>Código en GitHub</h2>
+    <p class="lede">Repositorios públicos, actualizados automáticamente.</p>
+    <div class="repos" id="repos"><p class="empty">Cargando repositorios…</p></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="in">
+    <h2>¿Tienes un proyecto en mente?</h2>
+    <a class="mail" href="mailto:bs.velez10@gmail.com">bs.velez10@gmail.com</a>
+    <div class="row">
+      <span>Pereira, Risaralda · Colombia</span>
+      <a href="https://github.com/samuelvelez1003" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+<footer><span>© <span id="y"></span> Bryan Samuel Vélez Velásquez</span><span>Desarrollo · Diseño · Marketing</span></footer>
+
+<script>
+{
+const USER = "samuelvelez1003";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const work = [
+  {name:"MecanAutos", kind:"Sitio web · Taller automotriz", url:"https://mecanautos.vercel.app/", img:"mecanautos",
+   text:"Sitio del taller automotriz MecanAutos en Pereira, en funcionamiento desde 1997: servicios, proceso, redes y citas por WhatsApp.",
+   tags:["Desarrollo","Diseño","Marketing"]},
+  {name:"Vereinsland", kind:"Plataforma · Directorio de asociaciones", url:"https://vereinsland.vercel.app/", img:"vereinsland",
+   text:"Directorio de asociaciones de Alemania, con búsqueda por estado federado y una página propia para cada asociación.",
+   tags:["Desarrollo","Diseño"]},
+  {name:"Vereinsheimat", kind:"Plataforma · Directorio de asociaciones", url:"https://verein-schweiz.vercel.app/", img:"verein-schweiz",
+   text:"Directorio de asociaciones de Suiza, con búsqueda por cantón y una página propia para cada asociación.",
+   tags:["Desarrollo","Diseño"]},
+  {name:"E&R Family Fashion Boutique", kind:"Sitio web · Tienda de moda", url:"https://e-r-family-fashion-boutique-mocha.vercel.app/", img:"er-family-fashion",
+   text:"Sitio de una tienda de moda colombiana con catálogo por categorías y enlaces a redes sociales.",
+   tags:["Desarrollo","Diseño"]}
+];
+document.getElementById("work").innerHTML = work.map(w => {
+  const host = w.url.replace(/^https:\/\//,"").replace(/\/$/,"");
+  return `<article class="case">
+    <a class="shot" href="${w.url}" target="_blank" rel="noopener" aria-label="Abrir ${esc(w.name)}">
+      <div class="bar"><i></i><i></i><i></i><span>${host}</span></div>
+      <img src="img/${w.img}.jpg" alt="Página de inicio de ${esc(w.name)}" loading="lazy" width="1000" height="625">
+    </a>
+    <div>
+      <div class="kind">${esc(w.kind)}</div>
+      <h3>${esc(w.name)}</h3>
+      <p>${esc(w.text)}</p>
+      <div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <a class="go" href="${w.url}" target="_blank" rel="noopener">Ver sitio <span aria-hidden="true">→</span></a>
+    </div>
+  </article>`;
+}).join("");
+
+const ico = {
+  dev:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+  design:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.4-2-1-3.4.3-1 1.3-1.6 2.6-1.6H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  mkt:'<path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5h3"/>'
+};
+const disc = [
+  ["dev","Desarrollo","Sitios y aplicaciones web con HTML, CSS, JavaScript y Python."],
+  ["design","Diseño","Identidad visual, piezas gráficas y diseño de interfaces."],
+  ["photo","Edición de imágenes","Retoque, composición y adaptación de imágenes para web y redes."],
+  ["mkt","Marketing","Contenido digital y campañas para dar visibilidad a marcas."]
+];
+document.getElementById("disc").innerHTML = disc.map(([k,t,d]) =>
+  `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+document.getElementById("chips").innerHTML = ["HTML","CSS","JavaScript","Python","Node.js","Firebase","Canva","Edición de imágenes","SEO","Marketing digital","Soporte técnico","Redes y cámaras"]
+  .map(c=>`<span>${c}</span>`).join("");
+
+const jobs = [
+  {when:"Jul 2026 – hoy", role:"Desarrollo, Diseño y Marketing", at:"OneOk AG", cur:true, items:["Desarrollo web y de software","Diseño gráfico y edición de imágenes","Marketing digital y contenido"]},
+  {when:"5 meses", role:"Asesor Call Center", at:"Be Call", items:["Ventas de servicios móviles","Atención al cliente"]},
+  {when:"10 meses", role:"Asesor Call Center", at:"Abai Group", items:["Retención de clientes Movistar (México)","Atención al cliente"]},
+  {when:"10 meses", role:"Técnico en Sistemas", at:"Carnes Santacruz", items:["Soporte de equipos de cómputo","Compra e instalación de equipos de cómputo","Compra e instalación de cámaras de seguridad"]},
+  {when:"Prácticas", role:"Técnico en Mantenimiento de Equipos de Cómputo", at:"Gobernación de Risaralda", items:[]}
+];
+document.getElementById("jobs").innerHTML = jobs.map(j =>
+  `<div class="job${j.cur?" cur":""}"><div class="when">${j.when}</div><div>
+    <h3>${j.role}${j.cur?'<span class="pill">Actual</span>':""}</h3>
+    <div class="at">${j.at}</div>
+    ${j.items.length?`<ul>${j.items.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}
+  </div></div>`).join("");
+
+const edu = [
+  ["CIAF – Educación Superior","Tecnólogo en Desarrollo de Software (2025)<br>Técnico Profesional en Desarrollo de Software (2024)"],
+  ["SENA","Técnico en Sistemas (2018)"],
+  ["Colegio Byron Gaviria","Bachiller Académico (2016)"]
+];
+document.getElementById("edu").innerHTML = edu.map(([t,d])=>`<div class="edu"><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+document.getElementById("y").textContent = new Date().getFullYear();
+
+const box = document.getElementById("repos");
+fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=30`)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(list => {
+    const rs = list.filter(r => !r.fork && r.name.toLowerCase() !== `${USER}.github.io`).slice(0, 9);
+    box.innerHTML = rs.length ? rs.map(r => `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <b>${esc(r.name)}</b>
+        <span>${esc(r.description || "Repositorio público")}</span>
+        ${r.language ? `<em>${esc(r.language)}</em>` : ""}
+      </a>`).join("") : '<p class="empty">Pronto habrá repositorios aquí.</p>';
+  })
+  .catch(() => { box.innerHTML = '<p class="empty">No se pudieron cargar los repositorios en este momento.</p>'; });
+}
+</script>
+</body>
+</html>
